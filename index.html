@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Be My Valentine? 💘</title>
+  <style>
+    :root{
+      --bg1:#fff1f6;
+      --bg2:#ffe4ee;
+      --card:#ffffffcc;
+      --text:#1f1f1f;
+      --pink:#ff4d8d;
+      --pink2:#ff77aa;
+      --shadow: 0 20px 60px rgba(0,0,0,.12);
+    }
+    *{box-sizing:border-box;font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, Arial;}
+    body{
+      margin:0; min-height:100vh; overflow:hidden;
+      background: radial-gradient(1200px 700px at 20% 10%, var(--bg2), var(--bg1));
+      color:var(--text);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .wrap{position:relative; width:min(920px, 92vw); height:min(640px, 86vh);}
+    .card{
+      position:absolute; inset:0;
+      display:flex; align-items:center; justify-content:center;
+      padding:22px;
+    }
+    .panel{
+      width:min(680px, 96%);
+      background:var(--card);
+      backdrop-filter: blur(8px);
+      border:1px solid rgba(255,255,255,.65);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      padding:28px 26px;
+      text-align:center;
+    }
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(28px, 3.2vw, 44px);
+      letter-spacing:.2px;
+    }
+    .sub{
+      margin:0 auto 18px;
+      font-size: clamp(14px, 1.8vw, 18px);
+      line-height:1.45;
+      max-width: 54ch;
+      opacity:.9;
+    }
+    .message{
+      margin: 0 auto 22px;
+      font-size: clamp(14px, 1.8vw, 18px);
+      line-height:1.6;
+      max-width: 62ch;
+      opacity:.95;
+      white-space:pre-line;
+    }
+    .btnRow{
+      position:relative;
+      height: 92px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:14px;
+      margin-top: 6px;
+    }
+    button{
+      border:0;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 16px;
+      cursor:pointer;
+      transition: transform .12s ease, filter .12s ease;
+      user-select:none;
+      box-shadow: 0 14px 30px rgba(255, 77, 141, .22);
+    }
+    button:active{transform: scale(.98);}
+    #yesBtn{
+      background: linear-gradient(135deg, var(--pink), var(--pink2));
+      color:white;
+      font-weight:700;
+    }
+    #yesBtn:hover{filter: brightness(1.03);}
+    #noBtn{
+      position:absolute;
+      left: 52%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,.08);
+      color:#333;
+      box-shadow: 0 14px 30px rgba(0,0,0,.08);
+    }
+    .hint{
+      margin-top: 12px;
+      font-size: 13px;
+      opacity:.7;
+    }
+
+    /* Hearts */
+    .heart{
+      position:absolute;
+      width: 14px; height: 14px;
+      background: var(--pink);
+      transform: rotate(45deg);
+      opacity: .6;
+      border-radius: 2px;
+      pointer-events:none;
+      animation: floatUp linear forwards;
+      box-shadow: 0 10px 25px rgba(255,77,141,.18);
+    }
+    .heart::before, .heart::after{
+      content:"";
+      position:absolute;
+      width: 14px; height: 14px;
+      background: var(--pink);
+      border-radius: 50%;
+    }
+    .heart::before{left:-7px; top:0;}
+    .heart::after{left:0; top:-7px;}
+
+    @keyframes floatUp{
+      from{ transform: translateY(30px) rotate(45deg); opacity: .0; }
+      15%{opacity:.65;}
+      to{ transform: translateY(-720px) rotate(45deg); opacity: 0; }
+    }
+
+    /* Success screen */
+    .success{
+      display:none;
+      margin-top: 10px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255,77,141,.10);
+      border: 1px solid rgba(255,77,141,.18);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .success strong{color: var(--pink);}
+  </style>
+</head>
+
+<body>
+  <div class="wrap" id="wrap">
+    <div class="card">
+      <div class="panel">
+        <h1>Will you be my Valentine? 💘</h1>
+
+        <p class="sub">I made you a tiny website because… you deserve cute things. And also because I’m your boyfriend 😌</p>
+
+        <p class="message" id="msg">
+I know I’m late, but honestly… you were always worth taking my time for.
+We both had such a hectic schedule this month and the month before, and I know you kept teasing me about Valentine’s Day.
+
+Even though I didn’t have much time to prepare, I still didn’t want this day to pass without celebrating it with the person who makes my days better without even trying.
+
+So this is my late, but very real invitation:
+I want to spend this Valentine’s with you,
+and hopefully many more random days that turn into our favorite memories together.
+        </p>
+
+        <div class="btnRow" id="btnRow">
+          <button id="yesBtn">YES 💗</button>
+          <button id="noBtn" aria-label="No">NO 🙃</button>
+        </div>
+
+        <div class="success" id="success">
+          AHHH YOU SAID <strong>YES</strong> 😭💗<br/>
+          Okay now you’re officially stuck with me. Happy (slightly late) Valentine’s Day, my love.
+        </div>
+
+        <div class="hint" id="hint">Tip: try pressing “NO” 😭</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const wrap = document.getElementById("wrap");
+    const btnRow = document.getElementById("btnRow");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn  = document.getElementById("noBtn");
+    const success = document.getElementById("success");
+    const hint = document.getElementById("hint");
+
+    // Floating hearts generator
+    function spawnHeart(x = Math.random() * window.innerWidth) {
+      const h = document.createElement("div");
+      h.className = "heart";
+      const size = 10 + Math.random() * 14;
+      h.style.width = size + "px";
+      h.style.height = size + "px";
+      h.style.left = x + "px";
+      h.style.bottom = "-20px";
+      h.style.opacity = (0.35 + Math.random() * 0.45).toFixed(2);
+      h.style.animationDuration = (3.8 + Math.random() * 2.8).toFixed(2) + "s";
+      // random pink tint
+      const hues = [330, 340, 350, 320];
+      const hue = hues[Math.floor(Math.random()*hues.length)];
+      h.style.background = `hsl(${hue} 100% 65%)`;
+      h.style.boxShadow = `0 10px 25px hsla(${hue},100%,60%,.18)`;
+      h.style.setProperty("--pink", `hsl(${hue} 100% 65%)`);
+      wrap.appendChild(h);
+      setTimeout(() => h.remove(), 7000);
+    }
+    setInterval(() => spawnHeart(), 420);
+
+    // Make NO button run away
+    function moveNoButton() {
+      const rowRect = btnRow.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const padding = 8;
+      const maxX = rowRect.width - btnRect.width - padding;
+      const maxY = rowRect.height - btnRect.height - padding;
+
+      // pick a new random spot within the button row
+      const x = padding + Math.random() * maxX;
+      const y = padding + Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+      noBtn.style.transform = "translate(0,0)";
+      spawnHeart(rowRect.left + x + btnRect.width/2);
+    }
+
+    // Trigger on hover (desktop) + touch (mobile)
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); moveNoButton(); }, {passive:false});
+    btnRow.addEventListener("touchstart", (e) => {
+      // if they tap anywhere near NO area, make it run
+      const t = e.touches[0];
+      const r = noBtn.getBoundingClientRect();
+      const near = Math.abs(t.clientX - (r.left + r.width/2)) < 120 && Math.abs(t.clientY - (r.top + r.height/2)) < 120;
+      if (near) moveNoButton();
+    }, {passive:true});
+
+    // YES button celebration
+    yesBtn.addEventListener("click", () => {
+      success.style.display = "block";
+      hint.style.display = "none";
+      noBtn.style.display = "none";
+      yesBtn.textContent = "YAY!! 💞";
+      // burst hearts
+      const centerX = window.innerWidth / 2;
+      for(let i=0;i<18;i++){
+        setTimeout(() => spawnHeart(centerX + (Math.random()*240 - 120)), i*40);
+      }
+    });
+
+    // Place NO button nicely at start (absolute inside row)
+    function initNoPos(){
+      // place it near the yes button but slightly to the right
+      const rowRect = btnRow.getBoundingClientRect();
+      noBtn.style.left = (rowRect.width * 0.62) + "px";
+      noBtn.style.top = (rowRect.height * 0.50) + "px";
+      noBtn.style.transform = "translate(-50%, -50%)";
+    }
+    window.addEventListener("load", initNoPos);
+    window.addEventListener("resize", initNoPos);
+  </script>
+</body>
+</html>
